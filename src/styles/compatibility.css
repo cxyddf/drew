@@ -1,0 +1,226 @@
+/* CSS 浏览器兼容性修复 */
+
+/* 1. 滚动条样式兼容性修复 */
+/* 隐藏滚动条但保持滚动功能 */
+.scrollbar-hidden {
+  /* Firefox */
+  scrollbar-width: none;
+  /* IE and Edge */
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  /* Chrome, Safari and Opera */
+  display: none;
+}
+
+/* 自定义滚动条样式 */
+.custom-scrollbar {
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  /* Chrome, Safari and Opera */
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* 2. 表单元素样式兼容性修复 */
+.form-element-reset {
+  /* 重置所有浏览器的默认样式 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* 移除IE的默认样式 */
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* 3. 遮罩和渐变兼容性修复 */
+.mask-compatible {
+  /* 标准属性 */
+  mask: var(--mask-image);
+  mask-size: var(--mask-size);
+  
+  /* Webkit 前缀 */
+  -webkit-mask: var(--mask-image);
+  -webkit-mask-size: var(--mask-size);
+}
+
+/* 4. 动画性能优化 */
+/* 使用 transform 和 opacity 替代 left/top 等属性 */
+.performance-animation {
+  /* 性能友好的动画属性 */
+  will-change: transform, opacity;
+}
+
+/* 5. 字体渲染优化 */
+.font-rendering {
+  /* 字体抗锯齿 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* font-smooth 已被废弃，使用标准属性 */
+}
+
+/* 6. 触摸优化 */
+.touch-optimized {
+  /* 防止触摸高亮 */
+  -webkit-tap-highlight-color: transparent;
+  /* 防止长按菜单 */
+  -webkit-touch-callout: none;
+  /* 用户选择 */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 7. 弹性盒模型兼容性 */
+.flex-compatible {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+/* 8. 网格布局兼容性 */
+.grid-compatible {
+  display: -ms-grid;
+  display: grid;
+}
+
+/* 9. 背景混合模式兼容性 */
+.background-blend-compatible {
+  /* 标准属性 */
+  background-blend-mode: multiply;
+  /* Webkit 前缀 */
+  -webkit-background-blend-mode: multiply;
+}
+
+/* 10. 滤镜效果兼容性 */
+.filter-compatible {
+  /* 标准属性 */
+  filter: blur(10px);
+  /* Webkit 前缀 */
+  -webkit-filter: blur(10px);
+}
+
+/* 11. 过渡动画兼容性 */
+.transition-compatible {
+  /* 标准属性 */
+  transition: all 0.3s ease;
+  /* Webkit 前缀 */
+  -webkit-transition: all 0.3s ease;
+}
+
+/* 12. 变换兼容性 */
+.transform-compatible {
+  /* 标准属性 */
+  transform: translateX(0);
+  /* Webkit 前缀 */
+  -webkit-transform: translateX(0);
+}
+
+/* 13. 关键帧动画兼容性 */
+@-webkit-keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animation-compatible {
+  /* 标准属性 */
+  animation: fadeIn 0.3s ease;
+  /* Webkit 前缀 */
+  -webkit-animation: fadeIn 0.3s ease;
+}
+
+/* 14. 媒体查询兼容性 */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  /* Webkit 特定样式 */
+  .webkit-specific {
+    /* Webkit 优化样式 */
+  }
+}
+
+/* 15. 高分辨率屏幕优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-optimized {
+    /* 高分辨率优化样式 */
+  }
+}
+
+/* 16. 打印样式优化 */
+@media print {
+  .print-optimized {
+    /* 打印优化样式 */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* 17. 移动端视口优化 */
+.viewport-optimized {
+  /* 防止缩放 */
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 18. 输入框占位符样式兼容性 */
+.input-placeholder-compatible::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-placeholder-compatible::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.input-placeholder-compatible:-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-placeholder-compatible::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 19. 选择文本样式兼容性 */
+::selection {
+  background: rgba(64, 158, 255, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background: rgba(64, 158, 255, 0.3);
+  color: white;
+}
+
+/* 20. 焦点样式兼容性 */
+.focus-compatible:focus {
+  /* 标准属性 */
+  outline: 2px solid #409eff;
+  outline-offset: 2px;
+  /* Webkit 前缀 */
+  -webkit-outline: 2px solid #409eff;
+  -webkit-outline-offset: 2px;
+}

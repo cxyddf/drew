@@ -1,0 +1,241 @@
+/* ==================== 浏览器兼容性修复 ==================== */
+
+/* 1. appearance 属性兼容性修复 */
+.appearance-fixed {
+  /* 正确的属性顺序：-webkit- 前缀在前 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* 应用到所有表单元素 */
+input, select, textarea, button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* 2. backdrop-filter 兼容性修复 */
+.backdrop-filter-fixed {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* 全局 backdrop-filter 修复 */
+[class*="backdrop"], .header, .modal, .dialog {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* 3. image-rendering 兼容性修复 */
+.image-rendering-fixed {
+  /* Edge 兼容性修复 */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* 应用到游戏画布和图像元素 */
+canvas, img, .game-canvas, .drawing-surface {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* 4. user-select 兼容性修复 */
+.user-select-fixed {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.user-select-text {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* 应用到输入框和可编辑区域 */
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* 应用到不可选择元素 */
+button, .btn, .icon, .no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* ==================== 浏览器特定修复 ==================== */
+
+/* Safari 特定修复 */
+@supports (-webkit-touch-callout: none) {
+  .safari-compatibility {
+    /* Safari backdrop-filter 修复 */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    
+    /* Safari user-select 修复 */
+    -webkit-user-select: none;
+    
+    /* Safari 滚动优化 */
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Chrome/Edge 特定修复 */
+@supports (-webkit-appearance: none) {
+  .chrome-edge-compatibility {
+    /* Chrome/Edge appearance 修复 */
+    -webkit-appearance: none;
+    
+    /* Chrome/Edge backdrop-filter 修复 */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Firefox 特定修复 */
+@-moz-document url-prefix() {
+  .firefox-compatibility {
+    /* Firefox appearance 修复 */
+    -moz-appearance: none;
+    
+    /* Firefox user-select 修复 */
+    -moz-user-select: none;
+  }
+}
+
+/* Edge 特定修复 */
+@supports (-ms-ime-align: auto) {
+  .edge-compatibility {
+    /* Edge image-rendering 修复 */
+    image-rendering: -webkit-optimize-contrast;
+    
+    /* Edge user-select 修复 */
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* ==================== 全局兼容性修复 ==================== */
+
+/* 全局样式重置和兼容性修复 */
+* {
+  /* 盒模型统一 */
+  box-sizing: border-box;
+}
+
+html {
+  /* 防止字体缩放 */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  /* 字体渲染优化 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* 滚动优化 */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==================== 组件级兼容性修复 ==================== */
+
+/* 登录/注册表单兼容性修复 */
+.login-form, .register-form {
+  /* 表单元素 appearance 修复 */
+  input, select, textarea {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+  
+  /* 输入框 user-select 修复 */
+  input {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
+
+/* 游戏界面兼容性修复 */
+.game-container {
+  /* 游戏画布 image-rendering 修复 */
+  canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+  
+  /* 游戏界面 backdrop-filter 修复 */
+  .header, .modal {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* 按钮组件兼容性修复 */
+.btn, .el-button {
+  /* 按钮 appearance 修复 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* 按钮 user-select 修复 */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 模态框兼容性修复 */
+.modal, .dialog, .el-dialog {
+  /* 模态框 backdrop-filter 修复 */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ==================== 移动端兼容性修复 ==================== */
+
+@media (max-width: 768px) {
+  .mobile-compatibility {
+    /* 移动端 appearance 修复 */
+    input, select, textarea {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    
+    /* 移动端 user-select 修复 */
+    -webkit-user-select: none;
+    user-select: none;
+    
+    /* 移动端输入框 user-select 修复 */
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  }
+}
+
+/* ==================== 高分辨率屏幕兼容性修复 ==================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-compatibility {
+    /* 高分辨率图像渲染优化 */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}

@@ -1,0 +1,258 @@
+/* 动画性能优化 */
+
+/* 1. 高性能动画关键帧 - 使用 transform 和 opacity 替代 left/top */
+@-webkit-keyframes slideIn {
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@-webkit-keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(0, 30px, 0);
+    transform: translate3d(0, 30px, 0);
+  }
+  100% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(0, 30px, 0);
+    transform: translate3d(0, 30px, 0);
+  }
+  100% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 2. 性能优化的动画类 */
+.performance-animation {
+  /* 启用GPU加速 */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  
+  /* 优化动画性能 */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  
+  /* 减少重绘 */
+  -webkit-perspective: 1000;
+  perspective: 1000;
+  
+  /* 动画性能优化 */
+  will-change: transform, opacity;
+}
+
+/* 3. 高性能渐变动画 */
+@-webkit-keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-animation {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+  -webkit-animation: gradient-shift 15s ease infinite;
+}
+
+/* 4. 高性能脉冲动画 */
+@-webkit-keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(64, 158, 255, 0.4);
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(64, 158, 255, 0.8);
+    -webkit-transform: scale(1.05);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(64, 158, 255, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(64, 158, 255, 0.8);
+    transform: scale(1.05);
+  }
+}
+
+.pulse-animation {
+  animation: pulse-glow 2s ease-in-out infinite;
+  -webkit-animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* 5. 高性能悬停效果 */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  -webkit-transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hover-lift:hover {
+  -webkit-transform: translateY(-4px) scale(1.02);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 6. 滚动性能优化 */
+.smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* 7. 图片加载性能优化 */
+.image-performance {
+  /* 防止图片加载时的布局抖动 */
+  aspect-ratio: attr(width) / attr(height);
+  
+  /* 渐进式加载 */
+  background: #f0f0f0;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  -webkit-animation: loading 1.5s infinite;
+}
+
+@-webkit-keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 8. 字体渲染性能优化 */
+.font-performance {
+  /* 字体加载优化 */
+  font-display: swap;
+  
+  /* 字体抗锯齿 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* 字体渲染优化 */
+  text-rendering: optimizeLegibility;
+}
+
+/* 9. 布局性能优化 */
+.layout-performance {
+  /* 避免布局抖动 */
+  contain: layout style paint;
+  
+  /* 优化重排 */
+  content-visibility: auto;
+}
+
+/* 10. 动画性能监控类 */
+.animation-monitor {
+  /* 仅在需要时启用GPU加速 */
+  transform: translateZ(0);
+  
+  /* 动画性能监控 */
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+  
+  /* 减少复合层 */
+  isolation: isolate;
+}
+
+/* 11. 高性能下拉动画 */
+@-webkit-keyframes dropdown-fade {
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(0, -10px, 0) scale(0.95);
+    transform: translate3d(0, -10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dropdown-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.dropdown-performance {
+  animation: dropdown-fade 0.2s ease-out;
+  -webkit-animation: dropdown-fade 0.2s ease-out;
+}
+
+/* 12. 触摸响应性能优化 */
+.touch-performance {
+  /* 触摸响应优化 */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  
+  /* 滚动性能优化 */
+  -webkit-overflow-scrolling: touch;
+}

@@ -1,0 +1,232 @@
+/* CSS 兼容性和性能修复 */
+
+/* ==================== 兼容性修复 ==================== */
+
+/* 1. 表单元素兼容性修复 */
+.form-element-fixed {
+  /* 正确的属性顺序：-webkit- 前缀在前 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* 2. 字体渲染兼容性修复 */
+.font-rendering-fixed {
+  /* 字体抗锯齿 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* font-smooth 已被废弃，使用标准属性 */
+}
+
+/* 3. 滚动条兼容性修复 */
+.scrollbar-fixed {
+  /* Safari 不支持 scrollbar-width 和 scrollbar-color */
+  /* 使用 WebKit 前缀的滚动条样式 */
+}
+
+.scrollbar-fixed::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-fixed::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-fixed::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+/* 4. 文本大小调整兼容性 */
+.text-size-fixed {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ==================== 性能优化修复 ==================== */
+
+/* 1. 动画性能优化 - 使用 transform 替代 left/top */
+@keyframes slide-in-fixed {
+  from {
+    transform: translate3d(-100%, 0, 0); /* 使用 transform3d 触发 GPU 加速 */
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-fixed {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 2. 高性能动画类 */
+.animate-transform {
+  /* 使用 transform 和 opacity 进行动画，避免布局重排 */
+  transform: translateZ(0); /* 触发 GPU 加速 */
+  will-change: transform, opacity; /* 提示浏览器优化 */
+}
+
+/* ==================== CSS 属性顺序修复 ==================== */
+
+/* 正确的 CSS 属性顺序：-webkit- 前缀在前，标准属性在后 */
+
+/* 1. 动画属性顺序 */
+.animation-fixed {
+  -webkit-animation: fade-in 0.3s ease;
+  animation: fade-in 0.3s ease;
+}
+
+/* 2. 背景混合模式属性顺序 */
+.background-blend-fixed {
+  -webkit-background-blend-mode: overlay;
+  background-blend-mode: overlay;
+}
+
+/* 3. 滤镜属性顺序 */
+.filter-fixed {
+  -webkit-filter: blur(10px);
+  filter: blur(10px);
+}
+
+/* 4. 遮罩属性顺序 */
+.mask-fixed {
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  
+  -webkit-mask: url(mask.png);
+  mask: url(mask.png);
+}
+
+/* 5. 轮廓属性顺序 */
+.outline-fixed {
+  -webkit-outline-offset: 2px;
+  outline-offset: 2px;
+  
+  -webkit-outline: 1px solid #ccc;
+  outline: 1px solid #ccc;
+}
+
+/* 6. 变换属性顺序 */
+.transform-fixed {
+  -webkit-transform: translateX(10px);
+  transform: translateX(10px);
+}
+
+/* 7. 过渡属性顺序 */
+.transition-fixed {
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+/* ==================== 响应式修复 ==================== */
+
+/* 1. 移动端优化 */
+.mobile-optimized {
+  /* 防止文本缩放 */
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  
+  /* 触摸优化 */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  
+  /* 滚动优化 */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 2. 高分辨率屏幕优化 */
+.high-dpi-optimized {
+  /* 图像锐化 */
+  image-rendering: crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+}
+
+/* ==================== 浏览器特定修复 ==================== */
+
+/* 1. Safari 特定修复 */
+@supports (-webkit-touch-callout: none) {
+  .safari-fixed {
+    /* Safari 特定样式 */
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+/* 2. Firefox 特定修复 */
+@-moz-document url-prefix() {
+  .firefox-fixed {
+    /* Firefox 特定样式 */
+    scrollbar-width: thin;
+  }
+}
+
+/* 3. Edge 特定修复 */
+@supports (-ms-ime-align: auto) {
+  .edge-fixed {
+    /* Edge 特定样式 */
+    -ms-overflow-style: none;
+  }
+}
+
+/* ==================== 性能监控类 ==================== */
+
+/* 用于性能测试的辅助类 */
+.performance-monitor {
+  /* 布局性能优化 */
+  contain: layout style paint;
+  content-visibility: auto;
+  
+  /* 渲染性能优化 */
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ==================== 媒体类型修复 ==================== */
+
+/* 正确的 MIME 类型引用 */
+.mime-types-fixed {
+  /* SVG 图像 */
+  background-image: url('data:image/svg+xml;utf8,<svg>...</svg>');
+  
+  /* TypeScript 文件引用示例 */
+  /* content-type: text/x-typescript; charset=utf-8 */
+}
+
+/* ==================== 通用修复类 ==================== */
+
+/* 应用到全局的修复 */
+* {
+  /* 盒模型统一 */
+  box-sizing: border-box;
+}
+
+html {
+  /* 防止字体缩放 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  
+  /* 平滑滚动 */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* 字体渲染优化 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* 性能优化 */
+  text-rendering: optimizeSpeed;
+}

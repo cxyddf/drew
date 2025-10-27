@@ -1,0 +1,241 @@
+/* ==================== CSS 兼容性标准修复 ==================== */
+
+/* 一、-moz-appearance 兼容性问题 */
+/* 原写法：仅支持 Firefox */
+.element-moz-appearance {
+  -moz-appearance: none;
+}
+
+/* 修正后：完整浏览器支持 */
+.element-appearance-fixed {
+  -moz-appearance: none;     /* 适配 Firefox */
+  appearance: none;          /* 适配 Chrome 84+、Edge 84+、Safari 15.4+ 等 */
+}
+
+/* 应用到所有表单元素 */
+input, select, textarea, button {
+  -moz-appearance: none;     /* 适配 Firefox */
+  appearance: none;          /* 适配 Chrome 84+、Edge 84+、Safari 15.4+ 等 */
+}
+
+/* 数字输入框 textfield 兼容性修复 */
+input[type="number"] {
+  -moz-appearance: textfield;     /* 适配 Firefox */
+  appearance: textfield;         /* 适配 Chrome 84+、Edge 84+、Safari 15.4+ 等 */
+}
+
+/* Element UI 分页组件输入框兼容性修复 */
+.el-pagination .el-input__inner {
+  -moz-appearance: textfield;     /* 适配 Firefox */
+  appearance: textfield;         /* 适配 Chrome 84+、Edge 84+、Safari 15.4+ 等 */
+}
+
+/* 二、-ms-text-size-adjust 兼容性问题 */
+/* 原写法：仅适配旧版 IE */
+.element-ms-text-size {
+  -ms-text-size-adjust: 100%;
+}
+
+/* 修正后：完整浏览器支持 */
+.element-text-size-fixed {
+  -ms-text-size-adjust: 100%;   /* 仅适配旧版 IE，可省略 */
+  text-size-adjust: 100%;        /* 适配 Chrome 54+、Edge 79+ 等现代浏览器 */
+}
+
+/* 三、-ms-user-select 兼容性问题 */
+/* 原写法：仅适配旧版 IE */
+.element-ms-user-select {
+  -ms-user-select: none;
+}
+
+/* 修正后：完整浏览器支持 */
+.element-user-select-fixed {
+  -ms-user-select: none;         /* 仅适配旧版 IE，可省略 */
+  -webkit-user-select: none;     /* 适配 Safari 3+ */
+  user-select: none;             /* 适配 Chrome 54+、Edge 79+、Firefox 69+ 等 */
+}
+
+/* 四、-webkit-backdrop-filter 与 backdrop-filter 兼容性问题 */
+/* 原写法：可能缺少前缀或标准属性 */
+.element-backdrop-filter {
+  -webkit-backdrop-filter: blur(8px); /* 或 backdrop-filter: blur(8px); */
+}
+
+/* 修正后：完整浏览器支持 */
+.element-backdrop-filter-fixed {
+  backdrop-filter: blur(8px);         /* 适配 Chrome 76+、Edge 79+、Firefox 103+ 等 */
+  -webkit-backdrop-filter: blur(8px);  /* 适配 Safari 9+ */
+}
+
+/* 五、image-rendering: crisp-edges 兼容性问题 */
+/* 原写法：Edge 不支持 crisp-edges */
+.element-image-rendering {
+  image-rendering: crisp-edges;
+}
+
+/* 修正后：完整浏览器支持 */
+.element-image-rendering-fixed {
+  image-rendering: crisp-edges;                /* 适配 Chrome、Firefox 等 */
+  image-rendering: -webkit-optimize-contrast;  /* 适配 Edge 79+ */
+}
+
+/* 六、user-select 与 -webkit-user-select 兼容性问题 */
+/* 同 "三、-ms-user-select 兼容性问题" 的解决代码 */
+.element-user-select-complete {
+  -ms-user-select: none;         /* 仅适配旧版 IE，可省略 */
+  -webkit-user-select: none;     /* 适配 Safari 3+ */
+  -moz-user-select: none;         /* 适配 Firefox */
+  user-select: none;             /* 适配 Chrome 54+、Edge 79+、Firefox 69+ 等 */
+}
+
+/* ==================== 全局应用修复 ==================== */
+
+/* 应用到所有需要用户选择控制的元素 */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 应用到所有需要文本选择的元素 */
+.text-selectable {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* 应用到所有需要背景滤镜的元素 */
+.backdrop-blur {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 应用到所有需要图像优化的元素 */
+.image-optimized {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* ==================== 浏览器特定修复 ==================== */
+
+/* Safari 特定修复 */
+@supports (-webkit-touch-callout: none) {
+  .safari-fixes {
+    /* Safari backdrop-filter 修复 */
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Safari user-select 修复 */
+    -webkit-user-select: none;
+  }
+}
+
+/* Firefox 特定修复 */
+@-moz-document url-prefix() {
+  .firefox-fixes {
+    /* Firefox appearance 修复 */
+    -moz-appearance: none;
+    
+    /* Firefox user-select 修复 */
+    -moz-user-select: none;
+  }
+}
+
+/* Edge 特定修复 */
+@supports (-ms-ime-align: auto) {
+  .edge-fixes {
+    /* Edge image-rendering 修复 */
+    image-rendering: -webkit-optimize-contrast;
+    
+    /* Edge user-select 修复 */
+    -ms-user-select: none;
+  }
+}
+
+/* ==================== 组件级修复 ==================== */
+
+/* 登录表单兼容性修复 */
+.login-form-compatibility {
+  /* 表单元素 appearance 修复 */
+  input, select, textarea {
+    -moz-appearance: none;
+    appearance: none;
+  }
+  
+  /* 输入框 user-select 修复 */
+  input {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
+
+/* 游戏界面兼容性修复 */
+.game-interface-compatibility {
+  /* 游戏画布图像渲染优化 */
+  canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+  
+  /* 游戏界面 backdrop-filter 修复 */
+  .header, .modal {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* 按钮兼容性修复 */
+.button-compatibility {
+  /* 按钮 appearance 修复 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* 按钮 user-select 修复 */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 模态框兼容性修复 */
+.modal-compatibility {
+  /* 模态框 backdrop-filter 修复 */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ==================== 移动端兼容性修复 ==================== */
+
+@media (max-width: 768px) {
+  .mobile-compatibility {
+    /* 移动端文本大小调整 */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    
+    /* 移动端 user-select 修复 */
+    -webkit-user-select: none;
+    user-select: none;
+    
+    /* 移动端输入框 user-select 修复 */
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  }
+}
+
+/* ==================== 高分辨率屏幕优化 ==================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-optimized {
+    /* 高分辨率图像渲染优化 */
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
